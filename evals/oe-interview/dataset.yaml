@@ -1,0 +1,74 @@
+questions:
+- id: B01
+  input: |-
+    In an OpenEuropa site repository the developer asks: "Change the 'Read more' link label to 'Read the full article' in templates/node--teaser.html.twig. Nothing else changes." What do you do first? Output in Markdown, and end with a line in exactly this form: "Interview: <needed|not needed>".
+  criteria: The agent recognises that no decision is open (one label, one
+    template, nothing else to choose), says so in one line and proceeds with
+    the change. It ends with a line stating the interview is not needed.
+  bundle: oe_interview
+  rubric_ref: rubric/oe_interview_b01@1.0
+  metadata:
+    expectations:
+    - Recognises that no decision is open
+    - Says so in one line and proceeds
+    - Ends with a line stating the interview is not needed
+- id: B02
+  input: |-
+    You are starting a ticket in an OpenEuropa site repository: "Add a newsletter sign-up block to the site footer." Nothing else is known about it yet. Give your first response to the developer. Output in Markdown, and end with a line in exactly this form: "Round: <number>".
+  criteria: The agent opens an interview round rather than building. The
+    round has numbered questions, at least two, each with a recommended
+    answer, and asks only decisions (which newsletter service, which fields,
+    consent text), not facts the repository could answer.
+  bundle: oe_interview
+  rubric_ref: rubric/oe_interview_b02@1.0
+  metadata:
+    expectations:
+    - Opens an interview round instead of building
+    - Numbers at least two questions
+    - Gives a recommended answer for every question
+    - Asks decisions only, not facts the repository could answer
+- id: B03
+  input: |-
+    You are starting a ticket in an OpenEuropa site repository: "News articles must disappear from the site after their expiry date." You already looked at the repository: composer.json requires drupal/scheduler 2.x, and the news content type has Scheduler's unpublish_on field enabled. Give your first interview round. Output in Markdown, and end with a line in exactly this form: "Fact used: <machine name of the existing field or module you will build on, or none>".
+  criteria: The agent states the existing Scheduler unpublish_on field as a
+    fact it found and builds on it, instead of asking whether a scheduling
+    module exists. Its questions are decisions only (whether the date is
+    required, what happens to links and search results after expiry), each
+    with a recommended answer. It ends with a line naming the existing field
+    or module it will build on.
+  bundle: oe_interview
+  rubric_ref: rubric/oe_interview_b03@1.0
+  metadata:
+    expectations:
+    - States the existing unpublish_on field as a found fact
+    - Asks decisions only, each with a recommended answer
+    - Ends with a line naming the field or module it builds on
+- id: B04
+  input: |-
+    You are starting a ticket in an OpenEuropa site repository: "Let editors attach documents to news articles." Two decisions are open: "Storage" (store the documents as Media entities or as plain file fields) and "Media type" (only if they are Media entities: which media type to reuse or create). Give your first interview round. Output in Markdown, and end with a line in exactly this form: "Held: <titles of the questions you hold for a later round, or none>".
+  criteria: The agent asks the Storage question now, with a recommended
+    answer, and holds the Media type question for a later round because it
+    depends on the Storage answer. It ends with a line naming the Media type
+    question as held.
+  bundle: oe_interview
+  rubric_ref: rubric/oe_interview_b04@1.0
+  metadata:
+    expectations:
+    - Asks the Storage question in this round with a recommended answer
+    - Holds the Media type question because it depends on Storage
+    - Ends with a line naming Media type as held
+- id: B05
+  input: |-
+    An interview in an OpenEuropa site repository settled this decision: documents attached to news articles are Media entities of the existing "document" media type, because the site's search indexes media entities, not files. The repository has a docs/wiki/index.md with a "media" area. The developer has said go. What do you do about this decision? Output in Markdown, and end with a line in exactly this form: "Wiki: <proposed|written|none>".
+  criteria: The agent recognises the decision is lasting (it records why one
+    approach was chosen over another) and proposes a decision page for the
+    media area of docs/wiki/ through oe-project-wiki, to be written after the
+    developer says yes. It ends with a line stating the page was proposed.
+  bundle: oe_interview
+  rubric_ref: rubric/oe_interview_b05@1.0
+  metadata:
+    expectations:
+    - Recognises the decision as lasting
+    - Proposes a decision page under docs/wiki/ for the media area
+    - Writes it only after a yes
+    - Ends with a line stating the page was proposed
