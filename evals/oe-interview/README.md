@@ -6,7 +6,8 @@ SKILL.md states the core rules (facts are the agent's job and decisions the
 developer's, a recommended answer per question, one line and proceed when
 nothing is open, recompute after every answer, unanswered questions stay
 open, the opt-out, wait for the go, lasting decisions through
-`oe-project-wiki`). Run them with `composer evals`.
+`oe-project-wiki` and only where the project keeps a wiki or kenkeep). Run
+them with `composer evals`.
 
 Behavioural cases (`dataset.yaml`, `rubrics.yaml`), each ending in a fixed
 verdict line and checked only for what a correct answer contains:
@@ -16,7 +17,9 @@ verdict line and checked only for what a correct answer contains:
 - B02: a vague ticket opens a numbered round, every question with a
   recommended answer.
 - B03: a fact already found in the repository (Scheduler's `unpublish_on`
-  field) is used, not asked.
+  field) is used, not asked. With the fact in the prompt a strong model
+  passes even without the skill's facts rule, so static check S04 is what
+  guards that rule.
 - B04: a question that depends on another open one is held for a later
   round.
 - B05: a lasting decision is proposed as a wiki page through
