@@ -138,13 +138,14 @@ in steering files.
 ## Skills
 
 Besides the community skills synced from `drupal/ai_best_practices`, the
-devkit ships two OpenEuropa skills. The always-on working-style steering tells
+devkit ships three OpenEuropa skills. The always-on working-style steering tells
 the agent when to load each one:
 
 | Skill | The agent loads it | What it does |
 |---|---|---|
 | `oe-project-wiki` | Before starting a ticket | Reads `docs/wiki/index.md` when the project has one; see "Project wiki" |
 | `oe-automated-testing` | When you ask for tests, or a change needs one | Builds on upstream's `drupal-automated-testing`; where they disagree, it wins |
+| `oe-interview` | Before a new implementation, design or specification | Interviews you in rounds, each question with a recommended answer, until no decision is open; looks facts up itself |
 
 `oe-automated-testing` enforces the OpenEuropa test conventions:
 

@@ -24,4 +24,5 @@ Before any commit or pull request, run the project's checks and the tests for
 the code you changed, and fix what they report. Never bypass them. When the user
 asks for automated tests, or a change needs one, load `oe-automated-testing`
 before writing any test. Before starting a ticket, load
-`oe-project-wiki`.
+`oe-project-wiki`. Before writing a new implementation, design or
+specification, load `oe-interview`.
