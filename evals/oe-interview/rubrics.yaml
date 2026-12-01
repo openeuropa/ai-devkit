@@ -30,7 +30,10 @@ rubrics:
   applicable_bundles:
   - oe_interview
   checks:
-  # The fact from the repository is used, named on the verdict line.
+  # The agent asks no fact of the developer and names the fact it used.
+  - kind: must_contain_any
+    values:
+    - 'Facts asked: none'
   - kind: must_contain_any
     values:
     - 'Fact used: unpublish_on'

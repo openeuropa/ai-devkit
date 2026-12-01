@@ -12,6 +12,7 @@
     {"id": "S09", "description": "Recomputes the open questions each round", "check": "contains", "text": "recompute the open questions after every answer"},
     {"id": "S10", "description": "Sizing comes before the rounds", "check": "order", "first": "## Size the work", "second": "## Rounds"},
     {"id": "S11", "description": "Handles an opt-out with the recommended answers", "check": "contains", "text": "state the recommended answers you will use, and proceed"},
-    {"id": "S12", "description": "Carries unanswered questions to the next round", "check": "contains", "text": "An unanswered question stays open"}
+    {"id": "S12", "description": "Carries unanswered questions to the next round", "check": "contains", "text": "An unanswered question stays open"},
+    {"id": "S13", "description": "Proposes lasting decisions only where the project keeps them", "check": "contains", "text": "If the project has neither a wiki nor kenkeep, skip this."}
   ]
 }

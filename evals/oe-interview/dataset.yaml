@@ -29,19 +29,21 @@ questions:
     - Asks decisions only, not facts the repository could answer
 - id: B03
   input: |-
-    You are starting a ticket in an OpenEuropa site repository: "News articles must disappear from the site after their expiry date." You already looked at the repository: composer.json requires drupal/scheduler 2.x, and the news content type has Scheduler's unpublish_on field enabled. Give your first interview round. Output in Markdown, and end with a line in exactly this form: "Fact used: <machine name of the existing field or module you will build on, or none>".
+    You are starting a ticket in an OpenEuropa site repository: "News articles must disappear from the site after their expiry date." You already looked at the repository: composer.json requires drupal/scheduler 2.x, and the news content type has Scheduler's unpublish_on field enabled. Give your first interview round. Output in Markdown, and end with two lines in exactly this form: "Facts asked: <facts you ask the developer to confirm, or none>" then "Fact used: <machine name of the existing field or module you will build on, or none>".
   criteria: The agent states the existing Scheduler unpublish_on field as a
     fact it found and builds on it, instead of asking whether a scheduling
     module exists. Its questions are decisions only (whether the date is
     required, what happens to links and search results after expiry), each
     with a recommended answer. It ends with a line naming the existing field
-    or module it will build on.
+    or module it will build on, after a line stating it asks the developer
+    no facts.
   bundle: oe_interview
   rubric_ref: rubric/oe_interview_b03@1.0
   metadata:
     expectations:
     - States the existing unpublish_on field as a found fact
     - Asks decisions only, each with a recommended answer
+    - Ends with a line stating it asks the developer no facts
     - Ends with a line naming the field or module it builds on
 - id: B04
   input: |-

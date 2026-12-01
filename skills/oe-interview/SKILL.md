@@ -77,3 +77,4 @@ code) outlives the ticket. At the end,
 propose it through `oe-project-wiki`.
 That skill knows whether the project keeps a wiki or uses kenkeep, and how
 the page is shaped. Write it only after the developer says yes.
+If the project has neither a wiki nor kenkeep, skip this.
