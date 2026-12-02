@@ -11,7 +11,7 @@ use Symfony\Component\Yaml\Yaml;
  * Points drupal/ai_best_practices' skill sync at `.kiro/skills`, the only place Kiro reads skills from.
  *
  * The file is upstream's (`ai_best_practices.yaml`); it is created here only when missing, from upstream's
- * own dist so its comments and defaults are kept. An existing file is never edited.
+ * own dist so its comments and defaults are kept, and git-ignored as upstream does. An existing file is never edited.
  */
 final class SkillsOutputConfig
 {
@@ -49,6 +49,7 @@ final class SkillsOutputConfig
             $count = 0;
             $content = preg_replace('/^(\s*output_directory:\s*)\S+/m', '${1}'.self::KIRO_SKILLS_DIR, $dist, 1, $count);
             file_put_contents($path, 1 === $count ? $content : "skills:\n  output_directory: ".self::KIRO_SKILLS_DIR."\n");
+            self::gitIgnore($root);
 
             return self::CREATED;
         }
@@ -59,5 +60,27 @@ final class SkillsOutputConfig
         }
 
         return self::KIRO_SKILLS_DIR === ($config['skills']['output_directory'] ?? null) ? self::OK : self::ELSEWHERE;
+    }
+
+    /**
+     * Adds the file to the project's .gitignore, as upstream does when it creates the file: the settings are per developer.
+     *
+     * An existing rule for the file, including a `!` negation, is the project's choice; a symlinked or
+     * non-regular .gitignore is never written to.
+     */
+    private static function gitIgnore(string $root): void
+    {
+        $gitignore = $root.'/.gitignore';
+        if (is_link($gitignore) || (file_exists($gitignore) && !is_file($gitignore))) {
+            return;
+        }
+        $contents = file_exists($gitignore) ? (string) file_get_contents($gitignore) : '';
+        foreach (preg_split('/\R/', $contents) ?: [] as $line) {
+            if (self::FILE_NAME === ltrim(rtrim($line), '!/')) {
+                return;
+            }
+        }
+        $separator = ('' === $contents || str_ends_with($contents, "\n")) ? '' : "\n";
+        file_put_contents($gitignore, $separator."# drupal/ai_best_practices: per-developer settings, see its README\n/".self::FILE_NAME."\n", \FILE_APPEND);
     }
 }

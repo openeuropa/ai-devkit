@@ -28,6 +28,7 @@ composer require --dev "drupal/ai_best_practices:1.0.x-dev@dev" "openeuropa/ai-d
 
 echo "--- upstream skill sync targets .kiro/skills"
 grep -q 'output_directory: .kiro/skills' ai_best_practices.yaml
+grep -qx /ai_best_practices.yaml .gitignore             # per-developer settings, as upstream
 test -f .kiro/skills/drupal-configuration/SKILL.md     # upstream skill
 test -f .kiro/skills/oe-project-wiki/SKILL.md          # devkit skill, discovered as a Composer package
 grep -q 'PROJECT copy' .kiro/skills/drupal-gitlab/SKILL.md   # project skill wins
@@ -43,7 +44,7 @@ grep -q 'ai-best-practices:start' AGENTS.md
 echo '{"hook_event_name":"PreToolUse","tool_name":"execute_bash","tool_input":{"command":"cat .env"}}' | vendor/bin/oe-guardrail 2>/dev/null && { echo "guardrail did not block"; exit 1; } || true
 
 echo "--- a second install changes nothing"
-echo "/vendor/" > .gitignore
+echo "/vendor/" >> .gitignore
 git add -A && git commit -qm snapshot
 composer install --no-interaction
 if [ -n "$(git status --porcelain)" ]; then git status --porcelain; echo "second install was not idempotent"; exit 1; fi

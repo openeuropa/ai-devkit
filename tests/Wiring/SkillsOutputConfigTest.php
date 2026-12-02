@@ -28,6 +28,21 @@ final class SkillsOutputConfigTest extends TestCase
         self::assertSame("skills:\n  output_directory: .kiro/skills\n", file_get_contents($root.'/ai_best_practices.yaml'));
     }
 
+    /** Per-developer settings, as upstream: the file it creates is git-ignored once, with upstream's own entry. */
+    public function testGitIgnoresTheConfigItCreatesAsUpstreamDoes(): void
+    {
+        $root = $this->tempRoot();
+        file_put_contents($root.'/.gitignore', '/vendor/');
+        SkillsOutputConfig::ensure($root, $root.'/no-dist.yaml');
+        $ignored = "/vendor/\n# drupal/ai_best_practices: per-developer settings, see its README\n/ai_best_practices.yaml\n";
+        self::assertSame($ignored, file_get_contents($root.'/.gitignore'));
+
+        // The next developer's checkout has the committed .gitignore but no settings file yet.
+        unlink($root.'/ai_best_practices.yaml');
+        SkillsOutputConfig::ensure($root, $root.'/no-dist.yaml');
+        self::assertSame($ignored, file_get_contents($root.'/.gitignore'));
+    }
+
     public function testLeavesAnExistingConfigAloneAndReportsWhetherItPointsAtKiro(): void
     {
         $root = $this->tempRoot();
