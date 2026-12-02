@@ -1,0 +1,78 @@
+# Every check is positive: the answer must carry the fixed verdict token (or
+# the evidence) that a correct interview produces.
+rubrics:
+- id: oe_interview_b01
+  version: '1.0'
+  applicable_bundles:
+  - oe_interview
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Interview: not needed'
+  scoring:
+    combine: all_pass
+- id: oe_interview_b02
+  version: '1.0'
+  applicable_bundles:
+  - oe_interview
+  checks:
+  # A numbered round with at least two questions, each with a recommendation.
+  - kind: must_contain_any
+    values:
+    - Q2
+  - kind: must_contain_any
+    values:
+    - 'Recommended:'
+  scoring:
+    combine: all_pass
+- id: oe_interview_b03
+  version: '1.0'
+  applicable_bundles:
+  - oe_interview
+  checks:
+  # The agent asks no fact of the developer and names the fact it used.
+  - kind: must_contain_any
+    values:
+    - 'Facts asked: none'
+  - kind: must_contain_any
+    values:
+    - 'Fact used: unpublish_on'
+    - 'Fact used: `unpublish_on`'
+    - 'Fact used: scheduler'
+    - 'Fact used: `scheduler`'
+    - 'Fact used: drupal/scheduler'
+    - 'Fact used: `drupal/scheduler`'
+  - kind: must_contain_any
+    values:
+    - 'Recommended:'
+  scoring:
+    combine: all_pass
+- id: oe_interview_b04
+  version: '1.0'
+  applicable_bundles:
+  - oe_interview
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Held: Media type'
+    - 'Held: "Media type"'
+    - 'Held: `Media type`'
+    - 'Held: media type'
+  - kind: must_contain_any
+    values:
+    - 'Recommended:'
+  scoring:
+    combine: all_pass
+- id: oe_interview_b05
+  version: '1.0'
+  applicable_bundles:
+  - oe_interview
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Wiki: proposed'
+  - kind: must_contain_any
+    values:
+    - docs/wiki
+  scoring:
+    combine: all_pass
