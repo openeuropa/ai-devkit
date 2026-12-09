@@ -6,7 +6,7 @@
     "require": {
         "composer-plugin-api": "^2.0",
         "php": "^8.3",
-        "drupal/ai_best_practices": "1.0.x-dev#4cdb347b3359f31a228df3e2e4db7cc4e7178122",
+        "drupal/ai_best_practices": "1.0.x-dev#303af90e649b9a4bfe70a8a62561360fb80295f6",
         "symfony/filesystem": "^6.0 || ^7.0 || ^8.0",
         "symfony/yaml": "^6.0 || ^7.0 || ^8.0"
     },

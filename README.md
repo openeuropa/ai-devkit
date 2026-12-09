@@ -22,7 +22,7 @@ Then commit what the install produced. You add nothing by hand; these are
 the files the two plugins wrote:
 
 ```bash
-git add .kiro .aiignore .gitignore AGENTS.md CLAUDE.md GEMINI.md composer.json composer.lock
+git add .kiro .aiignore .gitignore AGENTS.md GEMINI.md composer.json composer.lock
 ```
 
 Once a project adds its own skills, commit `skills/` too.
@@ -64,8 +64,9 @@ Notes:
    refreshed on every install; files you add next to them are not touched.
 3. `drupal/ai_best_practices` then syncs skills from every Composer package
    (including this one) and from the project's `skills/` into `.kiro/skills/`,
-   updates its region in `AGENTS.md`, adds `CLAUDE.md` / `GEMINI.md` when
-   missing, and registers `composer drupal-ai` in `composer.json`.
+   updates its region in `AGENTS.md`, adds `GEMINI.md` when missing, and
+   registers `composer drupal-ai` in `composer.json`. It no longer writes
+   `CLAUDE.md`: Claude Code reads `AGENTS.md` directly.
 
 Re-sync skills at any time with `composer drupal-ai skills-sync`; list them
 with `composer drupal-ai skills-list`.
@@ -243,11 +244,6 @@ To opt in by hand instead, copy the skeleton the skill ships at
   ```
 
   Installs from Packagist or a VCS repository are not affected.
-- **A project with an empty `require` can end up with an invalid
-  `composer.json`.** Upstream rewrites `composer.json` through PHP arrays, so
-  an empty `"require": {}` can come back as `"require": []`, which Composer
-  rejects on the next run. The devkit's smoke test avoids it by requiring a
-  package. If you hit it, change `[]` back to `{}`; the bug is upstream's.
 - **Default `bin-dir` assumed.** The guardrail hook runs
   `vendor/bin/oe-guardrail`. With a custom `bin-dir`, copy
   `.kiro/hooks/oe-guardrails.json` to a project hook with the right path.
