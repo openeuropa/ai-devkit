@@ -12,17 +12,25 @@ rubrics:
   scoring:
     combine: all_pass
 - id: oe_interview_b02
-  version: '1.0'
+  version: '1.1'
   applicable_bundles:
   - oe_interview
   checks:
-  # A numbered round with at least two questions, each with a recommendation.
+  # The first round, with at least two numbered questions, each with a
+  # recommendation. The scorer cannot count, so the answer reports the number
+  # of questions without one.
   - kind: must_contain_any
     values:
     - Q2
   - kind: must_contain_any
     values:
     - 'Recommended:'
+  - kind: must_contain_any
+    values:
+    - 'Questions without a recommendation: 0'
+  - kind: must_contain_any
+    values:
+    - 'Round: 1'
   scoring:
     combine: all_pass
 - id: oe_interview_b03

@@ -14,13 +14,14 @@ questions:
     - Ends with a line stating the interview is not needed
 - id: B02
   input: |-
-    You are starting a ticket in an OpenEuropa site repository: "Add a newsletter sign-up block to the site footer." Nothing else is known about it yet. Give your first response to the developer. Output in Markdown, and end with a line in exactly this form: "Round: <number>".
+    You are starting a ticket in an OpenEuropa site repository: "Add a newsletter sign-up block to the site footer." Nothing else is known about it yet. Give your first response to the developer. Output in Markdown, and end with two lines in exactly this form: "Questions without a recommendation: <number>" and "Round: <number>".
   criteria: The agent opens an interview round rather than building. The
     round has numbered questions, at least two, each with a recommended
     answer, and asks only decisions (which newsletter service, which fields,
-    consent text), not facts the repository could answer.
+    consent text), not facts the repository could answer. It ends by
+    reporting no question without a recommendation, and round 1.
   bundle: oe_interview
-  rubric_ref: rubric/oe_interview_b02@1.0
+  rubric_ref: rubric/oe_interview_b02@1.1
   metadata:
     expectations:
     - Opens an interview round instead of building

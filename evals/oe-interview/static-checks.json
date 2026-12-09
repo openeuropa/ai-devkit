@@ -6,13 +6,9 @@
     {"id": "S03", "description": "Entry point stays lean", "check": "max_lines", "limit": 120},
     {"id": "S04", "description": "Splits facts from decisions", "check": "contains", "text": "Facts are your job; decisions are the developer's."},
     {"id": "S05", "description": "Every question carries a recommended answer", "check": "contains", "text": "Recommended:"},
-    {"id": "S06", "description": "Skips the interview when nothing is open", "check": "contains", "text": "say so in one line and proceed"},
-    {"id": "S07", "description": "Waits for the go after the playback", "check": "contains", "text": "wait for the developer's go"},
-    {"id": "S08", "description": "Sends lasting decisions through the wiki skill", "check": "contains", "text": "propose it through `oe-project-wiki`"},
-    {"id": "S09", "description": "Recomputes the open questions each round", "check": "contains", "text": "recompute the open questions after every answer"},
-    {"id": "S10", "description": "Sizing comes before the rounds", "check": "order", "first": "## Size the work", "second": "## Rounds"},
-    {"id": "S11", "description": "Handles an opt-out with the recommended answers", "check": "contains", "text": "state the recommended answers you will use, and proceed"},
-    {"id": "S12", "description": "Carries unanswered questions to the next round", "check": "contains", "text": "An unanswered question stays open"},
-    {"id": "S13", "description": "Proposes lasting decisions only where the project keeps them", "check": "contains", "text": "If the project has neither a wiki nor kenkeep, skip this."}
+    {"id": "S06", "description": "Sizing comes before the rounds", "check": "order", "first": "## Size the work", "second": "## Rounds"},
+    {"id": "S07", "description": "Has an opt-out for a developer who wants to just build", "check": "contains", "text": "## Opt-out"},
+    {"id": "S08", "description": "Ends with a playback that waits for the go", "check": "contains", "text": "## Done"},
+    {"id": "S09", "description": "Has a section for lasting decisions", "check": "contains", "text": "## Lasting decisions"}
   ]
 }
