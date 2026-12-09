@@ -22,7 +22,7 @@ Then commit what the install produced. You add nothing by hand; these are
 the files the two plugins wrote:
 
 ```bash
-git add .kiro .aiignore AGENTS.md CLAUDE.md GEMINI.md ai_best_practices.yaml composer.json composer.lock
+git add .kiro .aiignore .gitignore AGENTS.md GEMINI.md composer.json composer.lock
 ```
 
 Once a project adds its own skills, commit `skills/` too.
@@ -47,19 +47,26 @@ Notes:
 - **Commit `.kiro/skills/`.** It is generated, but committing it gives every
   teammate and CI job the same skills without running Composer first, and
   shows skill changes in merge requests.
+- **Do not commit `ai_best_practices.yaml`.** As upstream now treats it, it
+  holds per-developer settings. The devkit creates it pointing at
+  `.kiro/skills` and adds `/ai_best_practices.yaml` to `.gitignore`, and every
+  checkout gets its own copy on `composer install`. If the file is already
+  tracked, run `git rm --cached ai_best_practices.yaml` once.
 
 ## What happens on install and update
 
 1. This plugin creates `ai_best_practices.yaml` from upstream's template, with
    `skills.output_directory: .kiro/skills` (Kiro reads skills only from
-   there), when the file does not exist yet. It never edits an existing file;
-   if yours points elsewhere it prints a warning.
+   there), when the file does not exist yet, and adds it to `.gitignore` as
+   upstream does. It never edits an existing file; if yours points elsewhere
+   it prints a warning.
 2. It places its Kiro files in `.kiro/` (see below). Files it manages are
    refreshed on every install; files you add next to them are not touched.
 3. `drupal/ai_best_practices` then syncs skills from every Composer package
    (including this one) and from the project's `skills/` into `.kiro/skills/`,
-   updates its region in `AGENTS.md`, adds `CLAUDE.md` / `GEMINI.md` when
-   missing, and registers `composer drupal-ai` in `composer.json`.
+   updates its region in `AGENTS.md`, adds `GEMINI.md` when missing, and
+   registers `composer drupal-ai` in `composer.json`. It no longer writes
+   `CLAUDE.md`: Claude Code reads `AGENTS.md` directly.
 
 Re-sync skills at any time with `composer drupal-ai skills-sync`; list them
 with `composer drupal-ai skills-list`.
@@ -76,7 +83,7 @@ with `composer drupal-ai skills-list`.
 .kiro/hooks/             oe-guardrails.json, the PreToolUse guardrail
 .kiro/agents/            oe-reviewer.json + prompt, the read-only reviewer sub-agent
 .kiro/.gitignore         created once, yours afterwards
-ai_best_practices.yaml   upstream's settings file, created once pointing at .kiro/skills
+ai_best_practices.yaml   upstream's per-developer settings, git-ignored, created pointing at .kiro/skills
 AGENTS.md                upstream's managed region; everything outside the markers is yours
 ```
 
@@ -237,11 +244,6 @@ To opt in by hand instead, copy the skeleton the skill ships at
   ```
 
   Installs from Packagist or a VCS repository are not affected.
-- **A project with an empty `require` can end up with an invalid
-  `composer.json`.** Upstream rewrites `composer.json` through PHP arrays, so
-  an empty `"require": {}` can come back as `"require": []`, which Composer
-  rejects on the next run. The devkit's smoke test avoids it by requiring a
-  package. If you hit it, change `[]` back to `{}`; the bug is upstream's.
 - **Default `bin-dir` assumed.** The guardrail hook runs
   `vendor/bin/oe-guardrail`. With a custom `bin-dir`, copy
   `.kiro/hooks/oe-guardrails.json` to a project hook with the right path.
@@ -266,8 +268,8 @@ To opt in by hand instead, copy the skeleton the skill ships at
 ## Uninstall
 
 `composer remove openeuropa/ai-devkit` removes the package only. The files it
-placed in `.kiro/` and `ai_best_practices.yaml` are project-owned and stay;
-delete them yourself if you no longer want them.
+placed in `.kiro/`, `ai_best_practices.yaml` and its `.gitignore` line are
+project-owned and stay; delete them yourself if you no longer want them.
 
 ## Developing this package
 
@@ -291,7 +293,8 @@ python3 vendor/drupal/ai_best_practices/evals/run-evals.py --behavioral --root .
 ```
 
 **Upstream pin.** Upstream has no tagged release yet, so `composer.json` pins
-`drupal/ai_best_practices` to the 1.0.x commit that added the Kiro provider
+`drupal/ai_best_practices` to a reviewed 1.0.x commit, no older than the one
+that added the Kiro provider
 ([#3589004](https://git.drupalcode.org/project/ai_best_practices/-/work_items/3589004))
 as `1.0.x-dev#<commit>`. Composer honours a commit reference only in the root
 package, so the pin holds in this repository and its CI, while projects that
