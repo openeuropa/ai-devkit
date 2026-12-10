@@ -1,0 +1,14 @@
+{
+  "skill_file": "skills/oe-interview/SKILL.md",
+  "assertions": [
+    {"id": "S01", "description": "Skill file exists", "check": "file_exists", "path": "skills/oe-interview/SKILL.md"},
+    {"id": "S02", "description": "Frontmatter has name and description", "check": "agent_skill_frontmatter"},
+    {"id": "S03", "description": "Entry point stays lean", "check": "max_lines", "limit": 120},
+    {"id": "S04", "description": "Splits facts from decisions", "check": "contains", "text": "Facts are your job; decisions are the developer's."},
+    {"id": "S05", "description": "Every question carries a recommended answer", "check": "contains", "text": "Recommended:"},
+    {"id": "S06", "description": "Sizing comes before the rounds", "check": "order", "first": "## Size the work", "second": "## Rounds"},
+    {"id": "S07", "description": "Has an opt-out for a developer who wants to just build", "check": "contains", "text": "## Opt-out"},
+    {"id": "S08", "description": "Ends with a playback that waits for the go", "check": "contains", "text": "## Done"},
+    {"id": "S09", "description": "Has a section for lasting decisions", "check": "contains", "text": "## Lasting decisions"}
+  ]
+}
