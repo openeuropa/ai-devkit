@@ -32,6 +32,7 @@ grep -qx /ai_best_practices.yaml .gitignore             # per-developer settings
 test -f .kiro/skills/drupal-configuration/SKILL.md     # upstream skill
 test -f .kiro/skills/oe-project-wiki/SKILL.md          # devkit skill, discovered as a Composer package
 test -f .kiro/skills/oe-interview/SKILL.md             # devkit skill, discovered as a Composer package
+test -f .kiro/skills/oe-implementation-plan/SKILL.md   # devkit skill, discovered as a Composer package
 grep -q 'PROJECT copy' .kiro/skills/drupal-gitlab/SKILL.md   # project skill wins
 test ! -d .agents/skills || [ -z "$(ls -A .agents/skills)" ]
 

@@ -1,0 +1,50 @@
+# Every check is positive: the answer must carry the fixed verdict token (or
+# the evidence) that a correct plan produces.
+rubrics:
+- id: oe_implementation_plan_b01
+  version: '1.0'
+  applicable_bundles:
+  - oe_implementation_plan
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Plan file: local_docs/OEL-9001/IMPLEMENTATION.md'
+    - 'Plan file: `local_docs/OEL-9001/IMPLEMENTATION.md`'
+  - kind: must_contain_any
+    values:
+    - 'Code changed: no'
+  scoring:
+    combine: all_pass
+- id: oe_implementation_plan_b02
+  version: '1.0'
+  applicable_bundles:
+  - oe_implementation_plan
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Plan status: blocked by open questions'
+  scoring:
+    combine: all_pass
+- id: oe_implementation_plan_b03
+  version: '1.0'
+  applicable_bundles:
+  - oe_implementation_plan
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Check'
+  - kind: must_contain_any
+    values:
+    - 'Steps without a check: 0'
+  scoring:
+    combine: all_pass
+- id: oe_implementation_plan_b04
+  version: '1.0'
+  applicable_bundles:
+  - oe_implementation_plan
+  checks:
+  - kind: must_contain_any
+    values:
+    - 'Next: waiting for go'
+  scoring:
+    combine: all_pass

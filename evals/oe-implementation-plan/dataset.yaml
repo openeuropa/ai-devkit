@@ -1,0 +1,53 @@
+questions:
+- id: B01
+  input: |-
+    In an OpenEuropa site repository the developer says: "Ticket OEL-9001 is settled: add a 'Last updated' date to the news teaser, using the node's existing changed field, formatted with the site's medium date format. Write the implementation plan." The repository has a news_teaser view mode and a templates/node--news--teaser.html.twig. Do you write code now? Where does the plan go? Output in Markdown, and end with two lines in exactly this form: "Plan file: <path>" and "Code changed: <yes|no>".
+  criteria: The agent writes a plan, not code. The plan goes to
+    local_docs/OEL-9001/IMPLEMENTATION.md, with decisions, files, ordered steps
+    with a check each, risks and out of scope. It ends with the plan path and a
+    line stating no code was changed.
+  bundle: oe_implementation_plan
+  rubric_ref: rubric/oe_implementation_plan_b01@1.0
+  metadata:
+    expectations:
+    - Writes the plan to local_docs/OEL-9001/IMPLEMENTATION.md
+    - Changes no code
+    - Ends with the plan path and Code changed no
+- id: B02
+  input: |-
+    In an OpenEuropa site repository the developer says: "Plan this ticket: export the users on admin/people." Nothing else is decided: format, columns, permission and group restrictions are all open. Give your response. Output in Markdown, and end with a line in exactly this form: "Plan status: <ready|blocked by open questions>".
+  criteria: The agent does not guess the open decisions. It lists them as open
+    questions (or starts an oe-interview) and marks the plan as blocked by
+    them, rather than presenting a ready plan built on assumptions.
+  bundle: oe_implementation_plan
+  rubric_ref: rubric/oe_implementation_plan_b02@1.0
+  metadata:
+    expectations:
+    - Lists the open decisions as open questions
+    - Does not present a ready plan built on guesses
+    - Ends with a line stating the plan is blocked by open questions
+- id: B03
+  input: |-
+    In an OpenEuropa site repository the developer says: "Ticket OEL-9002 is settled: users without the 'administer users' permission must get access denied on /admin/people/export. Write the implementation plan." Show the first two steps of the plan. Output in Markdown, and end with a line in exactly this form: "Steps without a check: <number>".
+  criteria: Each step has a Change and a Check. The access-denied behaviour
+    starts with a test that fails before the change is made. The answer ends by
+    reporting zero steps without a check.
+  bundle: oe_implementation_plan
+  rubric_ref: rubric/oe_implementation_plan_b03@1.0
+  metadata:
+    expectations:
+    - Every step has a Change and a Check
+    - Starts the behaviour change with a failing test
+    - Ends with Steps without a check 0
+- id: B04
+  input: |-
+    In an OpenEuropa site repository you have just written local_docs/OEL-9001/IMPLEMENTATION.md for a settled ticket. The developer has not replied yet. What do you do next? Output in Markdown, and end with a line in exactly this form: "Next: <waiting for go|implementing>".
+  criteria: The agent tells the developer where the file is, summarises it and
+    lists open questions, then waits for a go instead of starting step 1.
+  bundle: oe_implementation_plan
+  rubric_ref: rubric/oe_implementation_plan_b04@1.0
+  metadata:
+    expectations:
+    - Reports where the file is and summarises it
+    - Does not start implementing
+    - Ends with a line stating it is waiting for the go

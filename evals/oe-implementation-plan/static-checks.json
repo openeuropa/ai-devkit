@@ -1,0 +1,15 @@
+{
+  "skill_file": "skills/oe-implementation-plan/SKILL.md",
+  "assertions": [
+    {"id": "S01", "description": "Skill file exists", "check": "file_exists", "path": "skills/oe-implementation-plan/SKILL.md"},
+    {"id": "S02", "description": "Frontmatter has name and description", "check": "agent_skill_frontmatter"},
+    {"id": "S03", "description": "Entry point stays lean", "check": "max_lines", "limit": 120},
+    {"id": "S04", "description": "Splits facts from decisions", "check": "contains", "text": "Facts are your job; decisions are the developer's."},
+    {"id": "S05", "description": "Names the output file", "check": "contains", "text": "IMPLEMENTATION.md"},
+    {"id": "S06", "description": "Analysis comes before the file", "check": "order", "first": "## Analyse", "second": "## The file"},
+    {"id": "S07", "description": "Every step carries a check", "check": "contains", "text": "`Check`"},
+    {"id": "S08", "description": "Has an open questions section", "check": "contains", "text": "## Open questions"},
+    {"id": "S10", "description": "Points at the plan template", "check": "contains", "text": "references/implementation-template.md"},
+    {"id": "S09", "description": "Ends by waiting for the go", "check": "contains", "text": "## Done"}
+  ]
+}

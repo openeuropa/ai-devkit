@@ -28,4 +28,5 @@ the code you changed, and fix what they report. Never bypass them. When the user
 asks for automated tests, or a change needs one, load `oe-automated-testing`
 before writing any test. Before starting a ticket, load
 `oe-project-wiki`. Before writing a new implementation, design or
-specification, load `oe-interview`.
+specification, load `oe-interview`. When asked for an implementation plan, or
+once the work is settled and before coding it, load `oe-implementation-plan`.

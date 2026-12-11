@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Skill: `oe-implementation-plan`, loaded by the working-style steering when
+  a plan is asked for or the work is settled. It analyses the code, wiki and
+  config and writes the ordered steps, each with a check, to
+  `local_docs/<ticket>/IMPLEMENTATION.md` without implementing them.
 - Skill: `oe-interview`, loaded by the working-style steering before a new
   implementation, design or specification. It interviews the developer in
   rounds until no decision is open and proposes lasting decisions through
